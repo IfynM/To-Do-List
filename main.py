@@ -25,3 +25,18 @@ def tandai_selesai(daftar_tugas, nomor):
         print(f"Tugas nomor {nomor} ditandai selesai.")
     else:
         print("Nomor tugas tidak valid.")
+
+def hapus_tugas(daftar_tugas, nomor):
+    if 1 <= nomor <= len(daftar_tugas):
+        dihapus = daftar_tugas.pop(nomor - 1)
+        print(f"Tugas '{dihapus['judul']}' berhasil dihapus.")
+    else:
+        print("Nomor tugas tidak valid.")
+
+
+def minta_angka(pesan):
+    try:
+        return int(input(pesan))
+    except ValueError:
+        print("Input harus berupa angka.")
+        return -1
