@@ -12,6 +12,74 @@ Aplikasi Manajemen Tugas (**To-Do List**) adalah perangkat lunak berbasis *Comma
 * **Hapus Tugas (`hapus_tugas`):** Menghapus tugas tertentu dari daftar berdasarkan nomor urut yang valid dan menampilkan konfirmasi tugas yang dihapus.
 * **Validasi Input Angka (`minta_angka`):** Menangani kesalahan input pengguna (*error handling* dengan `try-except ValueError`) agar program tidak berhenti mendadak saat pengguna memasukkan karakter non-angka.
 
+## Panduan Instalasi
+
+Pastikan **Python 3.x** dan **Git** sudah terpasang di perangkat Anda. Ikuti langkah-langkah berikut untuk menyiapkan proyek ini secara lokal:
+
+1. **Clone repositori ini ke komputer lokal:**
+   ```bash
+   git clone https://github.com/IfynM/To-Do-List.git
+   ```
+
+2. **Masuk ke direktori proyek:**
+   ```bash
+   cd To-Do-List
+   ```
+
+3. *(Catatan)* Proyek ini hanya menggunakan pustaka standar bawaan Python (*built-in*), sehingga tidak memerlukan instalasi pustaka eksternal tambahan.
+
+## Panduan Menjalankan
+
+Untuk menjalankan program utama, buka terminal atau Command Prompt pada direktori proyek `To-Do-List`, lalu jalankan perintah berikut (sesuaikan nama file `.py` utama pada repositori, misalnya `main.py` atau `app.py`):
+
+```bash
+python main.py
+```
+
+Setelah program dijalankan, ikuti instruksi yang muncul di layar terminal untuk memilih menu dan memasukkan judul atau nomor tugas yang ingin dikelola.
+
+## Dokumentasi Teknis
+
+### Flowchart Sistem
+
+Berikut adalah diagram alur kerja dari sistem dan fungsi-fungsi utama dalam aplikasi To-Do List:
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B["Inisialisasi list kosong: tasks = []"]
+    B --> C[Tampilkan Menu Utama & Minta Input]
+    C --> D{Pilihan Aksi Pengguna}
+
+    D -->|Tambah Tugas| E["Input judul tugas"]
+    E --> F{"Judul kosong setelah strip()?"}
+    F -->|Ya| G["Tampilkan: Judul tugas tidak boleh kosong"]
+    F -->|Tidak| H["Tambahkan {judul, selesai: False} ke tasks"]
+    G --> C
+    H --> C
+
+    D -->|Lihat Tugas| I{"Apakah tasks kosong?"}
+    I -->|Ya| J["Tampilkan: Belum ada tugas yang tersimpan"]
+    I -->|Tidak| K["Iterasi & cetak nomor, status, dan judul tugas"]
+    J --> C
+    K --> C
+
+    D -->|Tandai Selesai| L["minta_angka(): Input nomor tugas"]
+    L --> M{"1 <= nomor <= jumlah tugas?"}
+    M -->|Ya| N["Ubah status selesai = True"]
+    M -->|Tidak| O["Tampilkan: Nomor tugas tidak valid"]
+    N --> C
+    O --> C
+
+    D -->|Hapus Tugas| P["minta_angka(): Input nomor tugas"]
+    P --> Q{"1 <= nomor <= jumlah tugas?"}
+    Q -->|Ya| R["Hapus tugas dengan pop() & tampilkan konfirmasi"]
+    Q -->|Tidak| S["Tampilkan: Nomor tugas tidak valid"]
+    R --> C
+    S --> C
+
+    D -->|Keluar| T([Selesai])
+```
+
 * ## Daftar Kontributor
 
 | No | Nama Lengkap | NIM | Peran | Akun GitHub |
