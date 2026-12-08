@@ -80,6 +80,17 @@ flowchart TD
     D -->|Keluar| T([Selesai])
 ```
 
+### Penjelasan Alur Sistem
+
+1. **Inisialisasi Data (`tasks = []`):** Saat program dimulai, sistem menyiapkan struktur data berupa `list` kosong bernama `tasks` untuk menampung kumpulan `dictionary` tugas (`{"judul": str, "selesai": bool}`).
+2. **Pemilihan Menu & Validasi Input:** Sistem menampilkan pilihan operasi kepada pengguna. Untuk pemilihan menu maupun nomor tugas, fungsi `minta_angka()` memastikan input dapat dikonversi ke bilangan bulat (`int`); jika tidak, program menangkap `ValueError` dan mengembalikan nilai `-1` agar program tetap berjalan aman.
+3. **Eksekusi Operasi Modular:**
+   * **Penambahan (`tambah_tugas`):** Input judul dibersihkan menggunakan `.strip()`. Jika string kosong, penambahan dibatalkan. Jika valid, data dimasukkan ke akhir `list` menggunakan `.append()`.
+   * **Penampilan (`lihat_tugas`):** Mengecek ketersediaan data terlebih dahulu. Jika ada, fungsi melakukan perulangan menggunakan `enumerate(..., start=1)` untuk menampilkan indeks mulai dari 1 beserta label statusnya.
+   * **Pembaruan Status (`tandai_selesai`):** Memvalidasi rentang indeks (`1 <= nomor <= len(daftar_tugas)`), lalu mengubah nilai kunci `"selesai"` menjadi `True`.
+   * **Penghapusan (`hapus_tugas`):** Memvalidasi rentang indeks yang sama, lalu menghapus elemen pada posisi `nomor - 1` menggunakan metode `.pop()`.
+4. **Terminasi:** Siklus interaksi terus berjalan hingga pengguna memilih opsi keluar untuk mengakhiri eksekusi program.
+
 * ## Daftar Kontributor
 
 | No | Nama Lengkap | NIM | Peran | Akun GitHub |
